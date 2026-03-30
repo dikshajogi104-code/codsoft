@@ -1,0 +1,25 @@
+import cv2
+
+# Step 1: Load face detection model
+face_model = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+
+# Step 2: Load an image (replace with your image path)
+image = cv2.imread('person.jpg')
+
+# Step 3: Convert to grayscale
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Step 4: Detect faces
+faces_found = face_model.detectMultiScale(gray_image, scaleFactor=1.3, minNeighbors=6)
+
+# Step 5: Draw rectangles and label
+for (x, y, w, h) in faces_found:
+    cv2.rectangle(image, (x, y), (x + w, y + h), (0, 0, 255), 2)
+    cv2.putText(image, "Detected Face", (x, y - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+
+# Step 6: Show result
+cv2.imshow("Security Face Scan", image)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
